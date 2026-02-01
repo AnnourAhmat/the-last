@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --hover-color: #1e40af;
+            --text-main: #1f2937;
+        }
+
+        body { font-family: sans-serif; background: #f3f4f6; padding: 40px; }
+
+        .pricing-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            width: 300px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Correction de box-shdow */
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .pricing-card:hover { transform: translateY(-5px); }
+
+        .title { font-size: 24px; font-weight: bold; color: var(--text-main); margin-bottom: 10px; }
+
+        .price { font-size: 28px; color: #059669; font-weight: bold; margin-bottom: 20px; }
+
+        .features { list-style: none; padding: 0; margin-bottom: 24px; text-align: left; }
+
+        .features li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #4b5563; }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .btn:hover { background: var(--hover-color); }
+    </style>
+</head>
+<body>
+
+<div id="pricing-wrapper" class="pricing-container"></div>
+
+<script>
+    // Composant Réutilisable
+    function createPricingCard(title, price, features) {
+        const featuresList = features.map(f => `<li>✓ ${f}</li>`).join('');
+        
+        return `
+            <div class="pricing-card">
+                <h2 class="title">${title}</h2>
+                <p class="price">${price}</p>
+                <ul class="features">
+                    ${featuresList}
+                </ul>
+                <button class="btn" onclick="alert('Souscription à : ${title}')">
+                    Start Trial
+                </button>
+            </div>
+        `;
+    }
+
+    // Utilisation du composant
+    const wrapper = document.getElementById('pricing-wrapper');
+
+    const cards = [
+        { title: "Basic Plan", price: "$9.99 /mo", features: ["1 GB Storage", "Basic Support", "Core Features"] },
+        { title: "Pro Plan", price: "$29.99 /mo", features: ["50 GB Storage", "Priority Support", "All Features"] }
+    ];
+
+    wrapper.innerHTML = cards.map(c => createPricingCard(c.title, c.price, c.features)).join('');
+</script>
+
+</body>
+</html>
